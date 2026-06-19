@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Analytics - Nail Salon AI Estimator</title>
+    <style>
+        :root {
+            --primary: #d8107e;
+            --primary-light: #f8b4d9;
+            --primary-dark: #a00d5c;
+            --bg: #fff5f8;
+            --surface: #ffffff;
+            --text: #2d2d2d;
+            --text-light: #6b6b6b;
+            --border: #f0e0e6;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --radius: 12px;
+            --shadow: 0 1px 3px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.04);
+            --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: var(--font);
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 24px 16px;
+        }
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 0;
+            border-bottom: 2px solid var(--primary-light);
+            margin-bottom: 32px;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        header h1 { font-size: 1.75rem; color: var(--primary-dark); }
+        header a { color: var(--primary); text-decoration: none; font-weight: 600; }
+        header a:hover { text-decoration: underline; }
+        .nav-links { display: flex; gap: 20px; }
+        .refresh-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            font-family: var(--font);
+        }
+        .refresh-btn:hover { background: var(--primary-dark); }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+            margin-bottom: 32px;
+        }
+        .stat-card {
+            background: var(--surface);
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+        }
+        .stat-label {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-light);
+            margin-bottom: 4px;
+        }
+        .stat-value {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+        }
+        .stat-value.small { font-size: 1.2rem; }
+        .panels {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(450px, 1fr));
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+        @media (max-width: 600px) { .panels { grid-template-columns: 1fr; } }
+        .panel {
+            background: var(--surface);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+        .panel-header {
+            background: #fff0f5;
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            font-weight: 700;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-light);
+        }
+        .panel-body { padding: 16px 20px; }
+        .bar-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 0.85rem;
+        }
+        .bar-label {
+            width: 120px;
+            flex-shrink: 0;
+            font-weight: 600;
+        }
+        .bar-track {
+            flex: 1;
+            height: 20px;
+            background: var(--bg);
+            border-radius: 10px;
+            overflow: hidden;
+            margin: 0 12px;
+        }
+        .bar-fill {
+            height: 100%;
+            border-radius: 10px;
+            transition: width 0.3s;
+        }
+        .bar-fill.l1 { background: #10b981; }
+        .bar-fill.l2 { background: #f59e0b; }
+        .bar-fill.l3 { background: #ef4444; }
+        .bar-fill.custom { background: #8b5cf6; }
+        .bar-fill.default { background: var(--primary); }
+        .bar-value {
+            width: 50px;
+            text-align: right;
+            font-weight: 600;
+            font-size: 0.85rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+        th {
+            text-align: left;
+            padding: 10px 12px;
+            background: #fff0f5;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-light);
+            font-size: 0.75rem;
+        }
+        td {
+            padding: 8px 12px;
+            border-bottom: 1px solid var(--border);
+        }
+        .badge {
+            display: inline-block;
+            padding: 2px 8px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            color: white;
+        }
+        .badge.success { background: var(--success); }
+        .badge.fail { background: var(--danger); }
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--text-light);
+        }
+        .empty-state svg {
+            color: var(--primary-light);
+            margin-bottom: 16px;
+        }
+        .empty-state h3 {
+            font-size: 1.25rem;
+            color: var(--text);
+            margin-bottom: 8px;
+        }
+        footer {
+            text-align: center;
+            padding: 24px 0;
+            border-top: 1px solid var(--border);
+            color: var(--text-light);
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Nail Studio - Analytics Dashboard</h1>
+            <div class="nav-links">
+                <a href="/">Client View</a>
+                <button class="refresh-btn" onclick="loadAnalytics()">Refresh</button>
+            </div>
+        </header>
+
+        <div id="loadingState" style="text-align:center;padding:60px;">
+            <p>Loading analytics...</p>
+        </div>
+
+        <div id="emptyState" class="empty-state" hidden>
+            <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <h3>No Estimates Yet</h3>
+            <p>Upload some nail art images to start collecting data.</p>
+        </div>
+
+        <div id="contentState" hidden>
+            <div class="stats-grid" id="statsGrid"></div>
+
+            <div class="panels">
+                <div class="panel" id="complexityPanel">
+                    <div class="panel-header">Complexity Distribution</div>
+                    <div class="panel-body" id="complexityBody"></div>
+                </div>
+
+                <div class="panel" id="servicePanel">
+                    <div class="panel-header">Service Type Distribution</div>
+                    <div class="panel-body" id="serviceBody"></div>
+                </div>
+
+                <div class="panel" id="shapePanel">
+                    <div class="panel-header">Nail Shape Distribution</div>
+                    <div class="panel-body" id="shapeBody"></div>
+                </div>
+
+                <div class="panel">
+                    <div class="panel-header">Hourly Activity (last 24 hours)</div>
+                    <div class="panel-body" id="hourlyBody"></div>
+                </div>
+            </div>
+
+            <div class="panel" style="margin-bottom: 32px;">
+                <div class="panel-header">Recent Estimates (last 20)</div>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Complexity</th>
+                                <th>Service</th>
+                                <th>Nails</th>
+                                <th>Estimate</th>
+                                <th>Confidence</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentTable"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>AI Price Estimator for Nail Salon &copy; 2025 — Analytics Dashboard</p>
+        </footer>
+    </div>
+
+    <script>
+        const CURRENCY = '¥';
+
+        async function loadAnalytics() {
+            document.getElementById('loadingState').hidden = false;
+            document.getElementById('emptyState').hidden = true;
+            document.getElementById('contentState').hidden = true;
+
+            try {
+                const resp = await fetch('/api/analytics');
+                const data = await resp.json();
+                render(data);
+            } catch (err) {
+                console.error('Failed to load analytics:', err);
+                document.getElementById('loadingState').innerHTML = '<p style="color:var(--danger)">Failed to load. Is the server running?</p>';
+            }
+        }
+
+        function render(data) {
+            document.getElementById('loadingState').hidden = true;
+
+            if (!data.total_estimates) {
+                document.getElementById('emptyState').hidden = false;
+                return;
+            }
+
+            document.getElementById('contentState').hidden = false;
+            renderStats(data);
+            renderComplexity(data.complexity_distribution || {}, data.total_estimates);
+            renderService(data.service_distribution || {}, data.total_estimates);
+            renderShapes(data.shape_distribution || {}, data.total_estimates);
+            renderHourly(data.hourly_activity || {});
+            renderRecent(data.recent_estimates || []);
+        }
+
+        function renderStats(data) {
+            const stats = [
+                { label: 'Total Estimates', value: data.total_estimates },
+                { label: 'Success Rate', value: `${data.success_rate}%` },
+                { label: 'Avg Estimate', value: `${CURRENCY}${data.average_low.toLocaleString()} – ${CURRENCY}${data.average_high.toLocaleString()}`, small: true },
+                { label: 'Range', value: `${CURRENCY}${data.min_estimate.toLocaleString()} – ${CURRENCY}${data.max_estimate.toLocaleString()}`, small: true },
+                { label: 'Avg Confidence', value: `${(data.average_confidence * 100).toFixed(0)}%` },
+                { label: 'Successful', value: data.successful },
+                { label: 'Failed', value: data.failed },
+            ];
+            document.getElementById('statsGrid').innerHTML = stats.map(s =>
+                `<div class="stat-card">
+                    <div class="stat-label">${s.label}</div>
+                    <div class="stat-value${s.small ? ' small' : ''}">${s.value}</div>
+                </div>`
+            ).join('');
+        }
+
+        function renderBarChart(containerId, distribution, total, colorMap) {
+            const container = document.getElementById(containerId);
+            if (!Object.keys(distribution).length) {
+                container.innerHTML = '<p style="color:var(--text-light)">No data yet</p>';
+                return;
+            }
+            const sorted = Object.entries(distribution).sort((a, b) => b[1] - a[1]);
+            container.innerHTML = sorted.map(([key, count]) => {
+                const pct = ((count / total) * 100).toFixed(1);
+                const colorClass = colorMap[key] || 'default';
+                return `<div class="bar-row">
+                    <span class="bar-label">${key}</span>
+                    <div class="bar-track"><div class="bar-fill ${colorClass}" style="width:${pct}%"></div></div>
+                    <span class="bar-value">${count} (${pct}%)</span>
+                </div>`;
+            }).join('');
+        }
+
+        function renderComplexity(distribution, total) {
+            const colorMap = {
+                'Level 1 - Simple': 'l1', 'Level 2 - Medium': 'l2',
+                'Level 3 - Complex': 'l3', 'Custom': 'custom'
+            };
+            renderBarChart('complexityBody', distribution, total, colorMap);
+        }
+
+        function renderService(distribution, total) {
+            renderBarChart('serviceBody', distribution, total, {});
+        }
+
+        function renderShapes(distribution, total) {
+            renderBarChart('shapeBody', distribution, total, {});
+        }
+
+        function renderHourly(hourly) {
+            const container = document.getElementById('hourlyBody');
+            if (!Object.keys(hourly).length) {
+                container.innerHTML = '<p style="color:var(--text-light)">No data yet</p>';
+                return;
+            }
+            const entries = Object.entries(hourly).slice(-12);
+            const maxVal = Math.max(...entries.map(e => e[1]), 1);
+            container.innerHTML = entries.map(([hour, count]) => {
+                const pct = ((count / maxVal) * 100).toFixed(0);
+                const label = hour.slice(11, 13) + ':00';
+                return `<div class="bar-row">
+                    <span class="bar-label">${label}</span>
+                    <div class="bar-track"><div class="bar-fill default" style="width:${pct}%"></div></div>
+                    <span class="bar-value">${count}</span>
+                </div>`;
+            }).join('');
+        }
+
+        function renderRecent(entries) {
+            const container = document.getElementById('recentTable');
+            if (!entries.length) {
+                container.innerHTML = '<tr><td colspan="7" style="text-align:center;color:var(--text-light)">No estimates yet</td></tr>';
+                return;
+            }
+            container.innerHTML = entries.map(e => {
+                const time = e.timestamp ? new Date(e.timestamp).toLocaleString() : 'N/A';
+                const estimate = e.estimate_low ? `${CURRENCY}${e.estimate_low.toLocaleString()} – ${CURRENCY}${(e.estimate_high || 0).toLocaleString()}` : 'N/A';
+                const confidence = e.confidence ? `${(e.confidence * 100).toFixed(0)}%` : 'N/A';
+                const status = e.success ? '<span class="badge success">OK</span>' : '<span class="badge fail">FAIL</span>';
+                return `<tr>
+                    <td>${time}</td>
+                    <td>${e.complexity || 'N/A'}</td>
+                    <td>${e.service_type || 'N/A'}</td>
+                    <td>${e.nail_count || 0}</td>
+                    <td>${estimate}</td>
+                    <td>${confidence}</td>
+                    <td>${status}</td>
+                </tr>`;
+            }).join('');
+        }
+
+        loadAnalytics();
+    </script>
+</body>
+</html>

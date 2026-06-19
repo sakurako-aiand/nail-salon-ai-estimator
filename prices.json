@@ -1,0 +1,156 @@
+{
+  "base_services": {
+    "manicure": {
+      "name": "Manicure",
+      "price": 8000,
+      "unit": "flat",
+      "description": "Standard manicure base service"
+    },
+    "pedicure": {
+      "name": "Pedicure",
+      "price": 9000,
+      "unit": "flat",
+      "description": "Standard pedicure base service"
+    }
+  },
+  "removal": {
+    "polish_removal_with_new_set": {
+      "name": "Polish Removal (with new set)",
+      "price": 1000,
+      "unit": "flat"
+    },
+    "removal_with_new_set": {
+      "name": "Removal (with new set)",
+      "price": 2000,
+      "unit": "flat"
+    },
+    "acrylic_removal_with_new_set": {
+      "name": "Acrylic Removal (with new set)",
+      "price": 3000,
+      "unit": "flat"
+    },
+    "removal_only": {
+      "name": "Removal Only",
+      "price": 5000,
+      "unit": "flat"
+    }
+  },
+  "overlay_extension": {
+    "overlay": {
+      "name": "Overlay",
+      "price": 450,
+      "unit": "per_finger",
+      "description": "Nail strengthening overlay"
+    },
+    "extension_bulk": {
+      "name": "Extension (8+ fingers)",
+      "price": 4500,
+      "unit": "flat",
+      "threshold": 8,
+      "description": "Extension for 8 or more fingers"
+    },
+    "extension_per_finger": {
+      "name": "Extension",
+      "price": 600,
+      "unit": "per_finger",
+      "description": "Extension per finger (under 8 fingers)"
+    }
+  },
+  "design": {
+    "one_color": {
+      "name": "One Color",
+      "price": 0,
+      "unit": "per_finger",
+      "level": 0,
+      "description": "Single solid color, no additional design"
+    },
+    "cat_eye_chrome": {
+      "name": "Cat Eye / Chrome",
+      "price": 100,
+      "unit": "per_finger",
+      "level": 1,
+      "description": "Cat eye or chrome finish"
+    },
+    "french_dots_ombre": {
+      "name": "French Tips / Dots / Ombre",
+      "price": 150,
+      "unit": "per_finger",
+      "level": 1,
+      "description": "French tips, dot patterns, or ombre gradient"
+    },
+    "2d_art_level1": {
+      "name": "2D ART LEVEL 1",
+      "price": 200,
+      "unit": "per_finger",
+      "level": 2,
+      "description": "Multiple lines, simple designs, anything more detailed than French tip"
+    },
+    "2d_art_level2": {
+      "name": "2D ART LEVEL 2",
+      "price": 300,
+      "unit": "per_finger",
+      "level": 2,
+      "description": "Detailed motifs: lettering, jellyfish, cherry blossoms, small characters"
+    }
+  },
+  "three_d_art": {
+    "simple": {
+      "name": "3D Art S (Simple)",
+      "price": 300,
+      "unit": "per_finger",
+      "description": "Lines, balls, drops, stones, abstract shapes"
+    },
+    "complicated": {
+      "name": "3D Art L (Complicated)",
+      "price": 600,
+      "unit": "per_finger",
+      "description": "Flowers, butterflies, shells, fruits, sculpted objects"
+    }
+  },
+  "charms": {
+    "charm_s": {
+      "name": "Charm S",
+      "price": 100,
+      "unit": "per_3_pieces",
+      "description": "Small charms, billed in sets of 3 (round up)"
+    },
+    "charm_m": {
+      "name": "Charm M",
+      "price": 100,
+      "unit": "per_piece",
+      "description": "Medium charms, per piece"
+    },
+    "charm_l": {
+      "name": "Charm L",
+      "price": 200,
+      "unit": "per_piece",
+      "description": "Large charms, per piece"
+    },
+    "all_you_can_take": {
+      "name": "All You Can Take",
+      "price": 2000,
+      "unit": "flat",
+      "description": "Unlimited charms. Auto-applies if total charm cost exceeds ¥2,000"
+    }
+  },
+  "piercing": {
+    "hole": {
+      "name": "Piercing Hole",
+      "price": 200,
+      "unit": "per_hole"
+    },
+    "ring": {
+      "name": "Piercing Ring",
+      "price": 100,
+      "unit": "per_ring"
+    }
+  },
+  "settings": {
+    "currency": "¥",
+    "max_estimate_cap": 50000,
+    "default_nail_count": 10,
+    "confidence_threshold": 0.7,
+    "all_you_can_take_threshold": 2000,
+    "extension_threshold": 8
+  }
+}

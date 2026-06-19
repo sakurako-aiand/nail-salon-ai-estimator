@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nail Salon AI Price Estimator</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>Nail Art Price Estimator</h1>
+            <p class="subtitle">Upload a photo of your desired nail design and get an instant AI estimate</p>
+        </header>
+
+        <main class="main-content">
+            <!-- Upload Section -->
+            <section class="upload-section" id="uploadSection">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content">
+                        <svg class="upload-icon" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                        </svg>
+                        <p class="upload-text">Drop your nail art photo here, or click to browse</p>
+                        <span class="upload-hint">Supports: JPG, PNG, WEBP, GIF (max 16MB)</span>
+                        <input type="file" id="fileInput" accept="image/*" hidden>
+                    </div>
+                    <img class="preview-image" id="previewImage" alt="Preview" hidden>
+                </div>
+
+                <div class="uploaded-preview" id="uploadedPreview" hidden>
+                    <img class="preview-thumbnail" id="previewThumbnail" alt="Uploaded design">
+                    <button class="change-photo-btn" id="changePhotoBtn">Change Photo</button>
+                    <button class="estimate-btn" id="estimateBtn">Get Price Estimate</button>
+                </div>
+            </section>
+
+            <!-- Loading State -->
+            <section class="loading-section" id="loadingSection" hidden>
+                <div class="spinner"></div>
+                <p class="loading-text">Analyzing your design...</p>
+                <p class="loading-subtext">Our AI is examining the art style, complexity, and details</p>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" hidden>
+                <div class="result-card">
+                    <div class="result-header">
+                        <span class="result-badge" id="complexityBadge">Medium</span>
+                        <span class="nail-count" id="nailCountBadge">10 nails</span>
+                    </div>
+
+                    <div class="price-display">
+                        <span class="price-label">Estimated Price</span>
+                        <span class="price-range" id="priceRange">¥55,000 - ¥70,000</span>
+                    </div>
+
+                    <div class="result-details">
+                        <div class="detail-group">
+                            <h3>What's Included</h3>
+                            <ul id="includedList" class="detail-list"></ul>
+                        </div>
+
+                        <div class="detail-group" id="addonsGroup">
+                            <h3>Add-ons Detected</h3>
+                            <ul id="addonsList" class="detail-list"></ul>
+                        </div>
+
+                        <div class="detail-group">
+                            <h3>Notes</h3>
+                            <ul id="notesList" class="detail-list notes-list"></ul>
+                        </div>
+                    </div>
+
+                    <div class="disclaimer-box">
+                        <strong>Important:</strong>
+                        <p id="disclaimerText">This is an AI estimate. Final price will be confirmed in person to account for nail length, shape, and hand condition.</p>
+                    </div>
+
+                    <div class="text-estimate-section" id="textActions" hidden>
+                        <div class="text-estimate-header">
+                            <h3>Text Estimate</h3>
+                            <div class="text-actions-btns">
+                                <button class="text-action-btn" id="copyTextBtn" onclick="copyTextEstimate()">Copy</button>
+                                <button class="text-action-btn" onclick="downloadTextEstimate()">Download</button>
+                            </div>
+                        </div>
+                        <pre class="text-estimate-preview" id="textEstimatePreview"></pre>
+                    </div>
+
+                    <div class="additional-charges" id="additionalCharges">
+                        <h4>Potential Additional Charges:</h4>
+                        <ul class="charges-list">
+                            <li>Extra length / Extensions: varies</li>
+                            <li>Rhinestones or charms: ¥100 - ¥200 per piece</li>
+                            <li>3D Art (Complex): +¥600 per finger</li>
+                            <li>Repairs or damaged nails: assessed in person</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="new-estimate-btn" id="newEstimateBtn">Get Another Estimate</button>
+                </div>
+            </section>
+
+            <!-- Error Section -->
+            <section class="error-section" id="errorSection" hidden>
+                <div class="error-card">
+                    <svg class="error-icon" xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/>
+                        <line x1="12" y1="8" x2="12" y2="12"/>
+                        <line x1="12" y1="16" x2="12.01" y2="16"/>
+                    </svg>
+                    <h3 id="errorTitle">Unable to Estimate</h3>
+                    <p id="errorMessage">The image is unclear or does not appear to contain nail art.</p>
+                    <button class="retry-btn" id="retryBtn">Try Another Photo</button>
+                </div>
+            </section>
+        </main>
+
+        <footer class="footer">
+            <p>AI Price Estimator for Nail Salon &copy; 2025</p>
+        </footer>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
